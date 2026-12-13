@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EconoLab — открытая образовательная платформа по экономике.">
+<title>EconoLab — Академия экономики</title>
+<style>
+:root {
+  --navy:#10243b;
+  --navy2:#193651;
+  --gold:#c6a45c;
+  --paper:#f5f4f0;
+  --white:#fff;
+  --ink:#202c38;
+  --muted:#697786;
+  --line:#e1e4e6;
+  --green:#34785c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.65;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+  background:var(--navy);color:white;
+  padding:18px max(5%,calc((100% - 1200px)/2));
+}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:bold}
+.logo-mark{
+  background:var(--gold);color:var(--navy);width:40px;height:40px;
+  display:grid;place-items:center;border-radius:5px;font-weight:bold;
+}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav button{
+  background:none;border:0;color:#e2e8ef;padding:8px 0;
+  font-family:Arial,sans-serif;font-size:14px;
+}
+nav button:hover{color:var(--gold)}
+.hero{
+  background:linear-gradient(120deg,var(--navy),var(--navy2));
+  color:white;padding:65px 6%;border-top:1px solid #ffffff18;
+}
+.hero-inner{max-width:1100px;margin:auto}
+.eyebrow{color:var(--gold);font:12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.12;max-width:760px;margin:15px 0}
+.hero p{color:#d5dfe8;max-width:650px;font-size:18px}
+.primary{
+  display:inline-block;background:var(--gold);color:var(--navy);
+  border:0;border-radius:4px;padding:12px 20px;font-weight:bold;
+  margin-top:15px;
+}
+main{max-width:1100px;margin:35px auto;padding:0 20px}
+.section{display:none}
+.section.active{display:block}
+.section-title{font-size:30px;margin:0 0 8px;color:var(--navy)}
+.lead{color:var(--muted);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
+.card{
+  background:white;border:1px solid var(--line);border-radius:7px;
+  padding:21px;box-shadow:0 2px 8px #13263b08;
+}
+.card h3{margin:5px 0;color:var(--navy);font-size:20px}
+.card p{color:var(--muted);font-size:14px}
+.tag{font:11px Arial,sans-serif;letter-spacing:1px;color:var(--green);text-transform:uppercase}
+.search{
+  width:100%;padding:13px;border:1px solid var(--line);
+  border-radius:5px;background:white;margin:15px 0 20px;
+}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:22px}
+.sidebar{background:white;border:1px solid var(--line);padding:15px;border-radius:6px;align-self:start}
+.sidebar button{
+  display:block;width:100%;text-align:left;background:none;border:0;
+  padding:9px;border-radius:4px;color:var(--ink);font-size:14px;
+}
+.sidebar button:hover,.sidebar button.selected{background:#edf1f4;color:var(--navy)}
+.lesson{background:white;border:1px solid var(--line);padding:28px;border-radius:6px;min-height:450px}
+.lesson h2{color:var(--navy);font-size:28px;line-height:1.25}
+.lesson h3{color:var(--navy);margin-top:27px}
+.lesson p{max-width:760px}
+.formula{
+  background:#f0f3f5;border-left:4px solid var(--gold);
+  padding:15px 18px;margin:17px 0;font-size:20px;
+}
+.example{background:#f4f7f4;padding:16px;border-radius:5px;margin:15px 0}
+.small{font:13px Arial,sans-serif;color:var(--muted)}
+.action{
+  background:var(--navy);color:white;border:0;padding:10px 15px;border-radius:4px;
+}
+.action:hover{background:var(--navy2)}
+input[type=number],input[type=text]{
+  padding:10px;border:1px solid var(--line);border-radius:4px;width:100%;
+}
+label{display:block;margin:10px 0 5px}
+.quiz-question{border-bottom:1px solid var(--line);padding:15px 0}
+.quiz-question label{display:flex;gap:8px;align-items:flex-start}
+.result{font-weight:bold;margin-top:12px;color:var(--green)}
+table{border-collapse:collapse;width:100%;background:white}
+td,th{padding:11px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#edf1f4;color:var(--navy)}
+footer{
+  background:var(--navy);color:#d5dfe8;padding:30px 6%;
+  margin-top:60px;font-size:13px;
+}
+footer div{max-width:1100px;margin:auto}
+.empty{padding:25px;color:var(--muted);background:white}
+@media(max-width:720px){
+  .top{align-items:flex-start;flex-direction:column}
+  nav{gap:12px}
+  .layout{grid-template-columns:1fr}
+  .sidebar{max-height:230px;overflow:auto}
+  .hero{padding:45px 22px}
+  .lesson{padding:19px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo"><span class="logo-mark">E</span> EconoLab</div>
+    <nav>
+      <button onclick="showSection('home')">Главная</button>
+      <button onclick="showSection('library')">Библиотека</button>
+      <button onclick="showSection('practice')">Практикум</button>
+      <button onclick="showSection('tools')">Инструменты</button>
+      <button onclick="showSection('dictionary')">Справочник</button>
+      <button onclick="showSection('about')">О проекте</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Открытая академическая библиотека</div>
+    <h1>Экономика — наука о выборе и возможностях.</h1>
+    <p>Последовательное изучение экономической теории: от базовых принципов до анализа глобальных рынков и экономической политики.</p>
+    <button class="primary" onclick="showSection('library')">Перейти к обучению →</button>
+  </div>
+</div>
+
+<main>
+
+<section id="home" class="section active">
+  <h2 class="section-title">Добро пожаловать в EconoLab</h2>
+  <p class="lead">Образовательная платформа для системного изучения экономики.</p>
+  <div class="grid">
+    <div class="card"><div class="tag">Том первый</div><h3>Основы экономики</h3><p>Ограниченность ресурсов, выбор, рынки, спрос, предложение и деньги.</p><button class="action" onclick="openChapter(0)">Изучать</button></div>
+    <div class="card"><div class="tag">Том второй</div><h3>Микроэкономика и макроэкономика</h3><p>Фирмы, потребители, конкуренция, ВВП, инфляция и безработица.</p><button class="action" onclick="openChapter(8)">Изучать</button></div>
+    <div class="card"><div class="tag">Том третий</div><h3>Продвинутая экономика</h3><p>Макромодели, международная торговля, кризисы и цифровая экономика.</p><button class="action" onclick="openChapter(16)">Изучать</button></div>
+    <div class="card"><div class="tag">Практическая работа</div><h3>Экономический практикум</h3><p>Проверяй знания и применяй модели на задачах.</p><button class="action" onclick="showSection('practice')">Открыть</button></div>
+  </div>
+</section>
+
+<section id="library" class="section">
+  <h2 class="section-title">Учебная библиотека</h2>
+  <p class="lead">Выбери главу. Поиск работает по названиям и описаниям.</p>
+  <input id="search" class="search" placeholder="Поиск по учебной программе..." oninput="renderChapters()">
+  <div class="layout">
+    <div class="sidebar" id="chapterList"></div>
+    <article class="lesson" id="lesson">
+      <div class="tag">EconoLab · Учебная библиотека</div>
+      <h2>Выбери главу</h2>
+      <p>Здесь будут представлены учебные материалы, формулы, экономические модели, примеры и задания.</p>
+    </article>
+  </div>
+</section>
+
+<section id="practice" class="section">
+  <h2 class="section-title">Практикум</h2>
+  <p class="lead">Проверь понимание основных экономических понятий.</p>
+  <div class="card">
+    <h3>Тест: основы экономики</h3>
+    <div id="quiz"></div>
+    <button class="action" onclick="checkQuiz()">Проверить ответы</button>
+    <div id="quizResult" class="result"></div>
+  </div>
+</section>
+
+<section id="tools" class="section">
+  <h2 class="section-title">Экономические инструменты</h2>
+  <p class="lead">Интерактивные модели для изучения базовых экономических закономерностей.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Калькулятор фирмы</h3>
+      <p>Рассчитай выручку, общие издержки и прибыль.</p>
+      <label>Цена единицы товара</label><input id="price" type="number" value="20" min="0">
+      <label>Количество проданных единиц</label><input id="quantity" type="number" value="50" min="0">
+      <label>Общие издержки</label><input id="cost" type="number" value="700" min="0">
+      <button class="action" onclick="calculateFirm()">Рассчитать</button>
+      <div id="firmResult" class="result"></div>
+    </div>
+    <div class="card">
+      <h3>Модель рыночного равновесия</h3>
+      <p>Функции спроса и предложения:</p>
+      <div class="formula">Qd = 100 − 5P<br>Qs = 10 + 4P</div>
+      <label>Цена товара</label>
+      <input id="marketPrice" type="range" min="0" max="20" value="10" oninput="marketModel()">
+      <div id="marketResult"></div>
+    </div>
+  </div>
+</section>
+
+<section id="dictionary" class="section">
+  <h2 class="section-title">Экономический справочник</h2>
+  <p class="lead">Основные понятия и формулы курса.</p>
+  <input class="search" id="dictSearch" placeholder="Найти термин..." oninput="renderDictionary()">
+  <div id="dictionaryContent"></div>
+</section>
+
+<section id="about" class="section">
+  <h2 class="section-title">О проекте EconoLab</h2>
+  <div class="card">
+    <h3>Миссия проекта</h3>
+    <p>EconoLab — образовательный проект, посвящённый последовательному и системному изучению экономической науки.</p>
+    <p>Его задача — объяснять экономические закономерности, показывать взаимосвязи между теорией и практикой и помогать читателям развивать аналитическое мышление.</p>
+    <h3>Принципы обучения</h3>
+    <ul>
+      <li>Научная последовательность и точность.</li>
+      <li>Объяснение не только того, что происходит, но и почему.</li>
+      <li>Практические примеры и пошаговые расчёты.</li>
+      <li>Разделение фактов, моделей и оценочных суждений.</li>
+      <li>Открытый доступ к образовательным материалам.</li>
+    </ul>
+    <p class="small">Авторский образовательный проект EconoLab.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div>
+    <strong>EconoLab</strong> · Академическая библиотека экономики
+    <p>Образование, аналитика и экономическое мышление.</p>
+    <p>© EconoLab. Материалы проекта предназначены для обучения.</p>
+  </div>
+</footer>
+
+<script>
+const chapters = [
+["Что такое экономика","Предмет экономической науки, методы и основные вопросы.","Том I"],
+["Потребности, ресурсы и выбор","Ограниченность ресурсов, альтернативная стоимость и КПВ.","Том I"],
+["Спрос, предложение и равновесие","Законы спроса и предложения, равновесная цена, дефицит и избыток.","Том I"],
+["Эластичность спроса и предложения","Ценовая, доходная и перекрёстная эластичность.","Том I"],
+["Поведение потребителя","Полезность, бюджетное ограничение и оптимальный выбор.","Том I"],
+["Производство и факторы производства","Труд, земля, капитал, технологии и производительность.","Том I"],
+["Издержки и доходы фирмы","Постоянные, переменные, средние и предельные издержки.","Том I"],
+["Деньги и финансовая система","Функции денег, банки и основы финансов.","Том I"],
+["Рыночные структуры","Совершенная конкуренция, монополия и олигополия.","Том II"],
+["Конкуренция и рыночная власть","Ценообразование, барьеры входа и антимонопольная политика.","Том II"],
+["Валовой внутренний продукт","Методы расчёта ВВП и его экономический смысл.","Том II"],
+["Экономический рост","Производительность, инвестиции, человеческий капитал.","Том II"],
+["Инфляция и уровень цен","Индексы цен, причины инфляции и её последствия.","Том II"],
+["Безработица и рынок труда","Виды безработицы, занятость и заработная плата.","Том II"],
+["Банки и кредит","Создание денег, кредитование и банковская система.","Том II"],
+["Государственная экономическая политика","Налоги, бюджетные расходы и стабилизационная политика.","Том II"],
+["Модель AD–AS","Совокупный спрос, совокупное предложение и макроравновесие.","Том III"],
+["Денежно-кредитная политика","Процентные ставки, центральные банки и денежное предложение.","Том III"],
+["Международная торговля","Специализация, сравнительные преимущества и торговые барьеры.","Том III"],
+["Валютные рынки","Обменные курсы, валютный спрос и предложение.","Том III"],
+["Экономические кризисы","Финансовые циклы, рецессии и механизмы стабилизации.","Том III"],
+["Неравенство и распределение доходов","Бедность, коэффициент Джини и перераспределение.","Том III"],
+["Цифровые платформы и экономика","Сетевые эффекты, платформенные рынки и данные.","Том III"],
+["Искусственный интеллект и будущее труда","Автоматизация, производительность и трансформация занятости.","Том III"]
+];
+
+const lessons = {
+0:`<h2>Глава 1. Что такое экономика</h2>
+<h3>1.1. Определение экономики</h3>
+<p>Экономика — это общественная наука, изучающая, каким образом люди и организации используют ограниченные ресурсы для производства, распределения и потребления благ.</p>
+<p>Экономическая наука исследует выбор. Люди располагают ограниченными временем, доходами и ресурсами, однако их потребности и цели разнообразны. Поэтому любое решение связано с альтернативами.</p>
+<h3>1.2. Три фундаментальных вопроса</h3>
+<ul><li><b>Что производить?</b> Какие товары и услуги необходимы обществу?</li><li><b>Как производить?</b> Какие ресурсы и технологии использовать?</li><li><b>Для кого производить?</b> Как распределять созданные блага?</li></ul>
+<h3>1.3. Микроэкономика и макроэкономика</h3>
+<p>Микроэкономика изучает решения отдельных потребителей, фирм и рынков. Макроэкономика исследует экономику в целом: выпуск, инфляцию, занятость и экономический рост.</p>
+<h3>1.4. Позитивная и нормативная экономика</h3>
+<p>Позитивный анализ описывает и объясняет экономические явления. Нормативный анализ содержит оценку того, какой экономическая политика должна быть.</p>
+<div class="example"><b>Пример.</b> Утверждение «повышение налога при прочих равных условиях может сократить располагаемый доход» относится к позитивному анализу. Утверждение «налоги следует снизить» — нормативное.</div>
+<h3>Вывод</h3><p>Экономика помогает анализировать выбор, стимулы, рынки и последствия решений.</p>`,
+1:`<h2>Глава 2. Потребности, ресурсы и экономический выбор</h2>
+<h3>2.1. Потребности и блага</h3>
+<p>Потребность — осознаваемая необходимость в определённых благах или условиях. Блага удовлетворяют потребности. Экономические блага ограничены относительно спроса на них.</p>
+<h3>2.2. Факторы производства</h3>
+<ul><li>Труд — человеческие усилия и навыки.</li><li>Земля — природные ресурсы.</li><li>Капитал — созданные человеком средства производства.</li><li>Предпринимательские способности — организация ресурсов и принятие решений в условиях неопределённости.</li></ul>
+<h3>2.3. Альтернативная стоимость</h3>
+<p>Альтернативная стоимость — ценность лучшей отвергнутой возможности при выборе.</p>
+<div class="formula">Альтернативная стоимость = ценность лучшей отвергнутой альтернативы</div>
+<div class="example"><b>Пример.</b> Если студент выбирает двухчасовое занятие экономикой вместо двухчасовой тренировки, альтернативная стоимость выбора — ценность лучшей упущенной возможности, то есть тренировки.</div>
+<h3>2.4. Кривая производственных возможностей</h3>
+<p>КПВ показывает максимальные комбинации двух благ, которые можно произвести при заданных ресурсах и технологии. Точки на кривой отражают производственную эффективность, внутри — неполное использование возможностей, за пределами — недостижимый при текущих условиях выпуск.</p>`,
+2:`<h2>Глава 3. Спрос, предложение и рыночное равновесие</h2>
+<h3>3.1. Спрос</h3>
+<p>Спрос — количество товара, которое покупатели готовы и способны приобрести по различным ценам за определённый период.</p>
+<div class="formula">Qd = a − bP</div>
+<p>Закон спроса: при прочих равных условиях повышение цены обычно сокращает величину спроса.</p>
+<h3>3.2. Предложение</h3>
+<p>Предложение — количество товара, которое продавцы готовы и способны продать при разных ценах.</p>
+<div class="formula">Qs = c + dP</div>
+<p>Закон предложения: при прочих равных условиях повышение цены обычно увеличивает величину предложения.</p>
+<h3>3.3. Рыночное равновесие</h3>
+<p>Равновесие возникает, когда величина спроса равна величине предложения.</p>
+<div class="formula">Qd = Qs</div>
+<div class="example"><b>Пример расчёта.</b><br>Qd = 100 − 5P<br>Qs = 10 + 4P<br>100 − 5P = 10 + 4P<br>90 = 9P<br><b>P* = 10; Q* = 50.</b></div>
+<h3>3.4. Дефицит и избыток</h3>
+<p>Если спрос превышает предложение, возникает дефицит. Если предложение превышает спрос, возникает избыток.</p>`,
+3:`<h2>Глава 4. Эластичность спроса и предложения</h2>
+<h3>4.1. Понятие эластичности</h3>
+<p>Эластичность показывает, насколько сильно одна экономическая переменная реагирует на изменение другой.</p>
+<h3>4.2. Ценовая эластичность спроса</h3>
+<div class="formula">Ed = % изменения Qd / % изменения P</div>
+<p>Обычно ценовая эластичность спроса имеет отрицательный знак. Для классификации часто используют её абсолютное значение.</p>
+<ul><li>|Ed| &gt; 1 — эластичный спрос.</li><li>|Ed| &lt; 1 — неэластичный спрос.</li><li>|Ed| = 1 — единичная эластичность.</li></ul>
+<h3>4.3. Факторы эластичности</h3>
+<p>На эластичность влияют наличие заменителей, доля товара в бюджете, время для адаптации и широта определения рынка.</p>
+<h3>4.4. Эластичность предложения</h3>
+<p>Она отражает реакцию объёма предложения на изменение цены. Важную роль играют свободные мощности, запасы и время, необходимое для расширения производства.</p>`
+};
+
+function showSection(id){
+  document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('hero').style.display=id==='home'?'block':'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+let selectedChapter=0;
+function renderChapters(){
+  const q=(document.getElementById('search')?.value||'').toLowerCase();
+  const list=document.getElementById('chapterList');
+  list.innerHTML='';
+  chapters.forEach((c,i)=>{
+    if(!(c.join(' ').toLowerCase().includes(q)))return;
+    const b=document.createElement('button');
+    b.textContent=(i+1)+'. '+c[0];
+    b.className=i===selectedChapter?'selected':'';
+    b.onclick=()=>openChapter(i);
+    list.appendChild(b);
+  });
+  if(!list.children.length)list.innerHTML='<p class="small">Ничего не найдено.</p>';
+}
+function openChapter(i){
+  selectedChapter=i;
+  showSection('library');
+  renderChapters();
+  const c=chapters[i];
+  const content=lessons[i]||`
+  <h2>Глава ${i+1}. ${c[0]}</h2>
+  <p class="tag">${c[2]}</p>
+  <p>${c[1]}</p>
+  <h3>Цели изучения</h3>
+  <p>В этой главе предстоит изучить основные понятия, экономические механизмы, причинно-следственные связи и методы анализа темы.</p>
+  <h3>Основные вопросы</h3>
+  <ul><li>Как определяется рассматриваемое экономическое явление?</li><li>Какие факторы на него влияют?</li><li>Как использовать соответствующую модель?</li><li>Какие ограничения есть у этой модели?</li></ul>
+  <div class="example">Учебный материал этой главы будет расширяться: определения, подробные объяснения, примеры, расчёты, графики и задания.</div>`;
+  document.getElementById('lesson').innerHTML=
+  `<div class="tag">${c[2]} · Глава ${i+1} из 24</div>${content}
+  <hr><p class="small">EconoLab · Учебная программа</p>
+  <button class="action" onclick="openChapter(${Math.min(i+1,23)})">Следующая глава →</button>`;
+}
+const dictionary=[
+["Альтернативная стоимость","Ценность лучшей отвергнутой альтернативы."],
+["Валовой внутренний продукт","Рыночная стоимость конечных товаров и услуг, произведённых внутри страны за период."],
+["Дефицит","Ситуация, при которой величина спроса превышает величину предложения."],
+["Инфляция","Устойчивое повышение общего уровня цен."],
+["Капитал","Созданные человеком средства производства."],
+["КПВ","Кривая производственных возможностей."],
+["Макроэкономика","Раздел экономики, изучающий экономику в целом."],
+["Микроэкономика","Раздел экономики, изучающий решения отдельных участников рынка."],
+["Предложение","Количество товара, которое продавцы готовы и способны продать."],
+["Равновесная цена","Цена, при которой величина спроса равна величине предложения."],
+["Спрос","Количество товара, которое покупатели готовы и способны приобрести."],
+["Эластичность","Относительная чувствительность одной переменной к изменению другой."]
+];
+function renderDictionary(){
+ const q=(document.getElementById('dictSearch')?.value||'').toLowerCase();
+ const rows=dictionary.filter(x=>x.join(' ').toLowerCase().includes(q));
+ document.getElementById('dictionaryContent').innerHTML=
+ `<table><thead><tr><th>Термин</th><th>Определение</th></tr></thead><tbody>${
+ rows.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')
+ }</tbody></table>`;
+}
+function calculateFirm(){
+ const p=Number(document.getElementById('price').value);
+ const q=Number(document.getElementById('quantity').value);
+ const c=Number(document.getElementById('cost').value);
+ if([p,q,c].some(x=>!Number.isFinite(x)||x<0)){
+  document.getElementById('firmResult').textContent='Введите неотрицательные числа.';return;
+ }
+ const r=p*q,profit=r-c;
+ document.getElementById('firmResult').innerHTML=
+ `Выручка: ${r.toFixed(2)}<br>Издержки: ${c.toFixed(2)}<br>Прибыль: ${profit.toFixed(2)}<br>${profit>=0?'Положительный финансовый результат.':'Убыток.'}`;
+}
+function marketModel(){
+ const p=Number(document.getElementById('marketPrice').value);
+ const d=Math.max(0,100-5*p),s=Math.max(0,10+4*p),gap=d-s;
+ document.getElementById('marketResult').innerHTML=
+ `<p>Цена: <b>${p}</b></p><p>Спрос: <b>${d}</b></p><p>Предложение: <b>${s}</b></p><p class="result">${
+ gap>0?'Дефицит: '+gap:gap<0?'Избыток: '+Math.abs(gap):'Рыночное равновесие'
+ }</p>`;
+}
+const questions=[
+["Что изучает экономика?",["Только деньги","Выбор при ограниченных ресурсах","Только торговлю"],1],
+["Что такое альтернативная стоимость?",["Любая цена","Ценность лучшей отвергнутой альтернативы","Размер налога"],1],
+["Когда возникает рыночное равновесие?",["Когда спрос равен предложению","Когда цена равна нулю","Когда продавцов больше покупателей"],0],
+["Что обычно происходит с величиной спроса при повышении цены?",["Она растёт","Она сокращается","Она всегда неизменна"],1],
+["Что такое ВВП?",["Доход одного предприятия","Стоимость конечного выпуска внутри страны за период","Количество денег в обращении"],1]
+];
+function renderQuiz(){
+ document.getElementById('quiz').innerHTML=questions.map((q,i)=>
+ `<div class="quiz-question"><b>${i+1}. ${q[0]}</b>${
+ q[1].map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join('')
+ }</div>`).join('');
+}
+function checkQuiz(){
+ let score=0,answered=0;
+ questions.forEach((q,i)=>{
+ const a=document.querySelector(`input[name="q${i}"]:checked`);
+ if(a){answered++;if(Number(a.value)===q[2])score++;}
+ });
+ document.getElementById('quizResult').textContent=
+ `Результат: ${score} из ${questions.length}. Отвечено: ${answered} из ${questions.length}.`;
+}
+renderChapters();
+renderDictionary();
+renderQuiz();
+marketModel();
+</script>
+</body>
+</html>
